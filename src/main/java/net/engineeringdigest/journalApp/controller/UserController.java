@@ -69,7 +69,6 @@ public class UserController {
             userService.saveNewUser(old);
             return new ResponseEntity<>(old, HttpStatus.OK);
         }
-
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
