@@ -19,8 +19,8 @@ public class PollService {
         this.voteRepository = voteRepository;
     }
 
-    public Poll getPollById(String id) {
-        return pollRepository.findById(id).orElse(null);
+    public List<Poll> getPolls() {
+        return pollRepository.findAll();
     }
 
     public Poll createPoll(Poll poll) {
@@ -31,7 +31,7 @@ public class PollService {
         return voteRepository.save(vote);
     }
 
-    public List<Vote> getVotesByPollId(String pollId) {
-        return voteRepository.findByPollId(pollId);
+    public List<Vote> getVotes() {
+        return voteRepository.findAll();
     }
 }

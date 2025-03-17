@@ -18,13 +18,13 @@ public class PollController {
         this.pollService = pollService;
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Poll> getPoll(@PathVariable String id) {
-        Poll poll = pollService.getPollById(id);
-        if (poll == null) {
+    @GetMapping
+    public ResponseEntity<List<Poll>> getPoll() {
+        List<Poll> polls = pollService.getPolls();
+        if (polls == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(poll);
+        return ResponseEntity.ok(polls);
     }
 
     @PostMapping
@@ -39,9 +39,9 @@ public class PollController {
         return ResponseEntity.ok(castedVote);
     }
 
-    @GetMapping("/results/{pollId}")
-    public ResponseEntity<List<Vote>> getVotesByPollId(@PathVariable String pollId) {
-        List<Vote> votes = pollService.getVotesByPollId(pollId);
+    @GetMapping("/results")
+    public ResponseEntity<List<Vote>> getVotesByPollId() {
+        List<Vote> votes = pollService.getVotes();
         return ResponseEntity.ok(votes);
     }
 }
