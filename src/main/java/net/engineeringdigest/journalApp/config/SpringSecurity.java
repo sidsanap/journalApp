@@ -50,6 +50,7 @@ public class SpringSecurity extends WebSecurityConfigurerAdapter {
     public CorsConfigurationSource corsConfigurationSource() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
+        config.addAllowedOrigin("https://online-study-frontend.vercel.app");
         config.addAllowedOrigin("http://localhost:3000");  // Allow requests from localhost:3000
         config.addAllowedMethod("*");  // Allow all HTTP methods (GET, POST, PUT, DELETE)
         config.addAllowedHeader("*");  // Allow all headers
