@@ -10,8 +10,8 @@ spring:
     allow-circular-references: true
   data:
     mongodb:
-      uri: ${MONGODB_URI}
-      database: ${MONGODB_DATABASE}
+      uri: mongodb+srv://Sid:Test%4012345@cluster0.piwnh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0 # ${MONGODB_URI}
+      database: journaldb # ${MONGODB_DATABASE}
       auto-index-creation: true
   redis:
     host: ${REDIS_HOST}

@@ -1,18 +1,24 @@
 package net.engineeringdigest.journalApp.controller;
 
 import net.engineeringdigest.journalApp.entity.Poll;
+import net.engineeringdigest.journalApp.utilis.PollEventProducer;
 import net.engineeringdigest.journalApp.entity.Vote;
 import net.engineeringdigest.journalApp.service.PollService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/polls")
 public class PollController {
 
     private final PollService pollService;
+
+    @Autowired
+    private PollEventProducer pollEventProducer;
 
     public PollController(PollService pollService) {
         this.pollService = pollService;
@@ -30,6 +36,8 @@ public class PollController {
     @PostMapping
     public ResponseEntity<Poll> createPoll(@RequestBody Poll poll) {
         Poll createdPoll = pollService.createPoll(poll);
+        pollEventProducer.sendPollCreated(createdPoll);
+
         return ResponseEntity.ok(createdPoll);
     }
 

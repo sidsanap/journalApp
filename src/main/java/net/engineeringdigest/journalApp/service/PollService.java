@@ -24,7 +24,10 @@ public class PollService {
     }
 
     public Poll createPoll(Poll poll) {
-        return pollRepository.save(poll);
+
+        return poll;
+       // return pollRepository.save(poll);
+
     }
 
     public Vote castVote(Vote vote) {

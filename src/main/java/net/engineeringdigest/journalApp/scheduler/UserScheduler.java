@@ -37,13 +37,18 @@ public class UserScheduler {
     @Autowired
     private KafkaTemplate<String, SentimentData> kafkaTemplate;
 
-    @Scheduled(cron = "0 0 9 * * SUN")
+    // @Scheduled(cron = "0 0 9 * * SUN")
     public void fetchUsersAndSendSaMail() {
         List<User> users = userRepository.getUserForSA();
+        System.out.println("Sid"+ users);
         for (User user : users) {
             List<JournalEntry> journalEntries = user.getJournalEntries();
-            List<Sentiment> sentiments = journalEntries.stream().filter(x -> x.getDate().isAfter(LocalDateTime.now().minus(7, ChronoUnit.DAYS))).map(x -> x.getSentiment()).collect(Collectors.toList());
+            // List<Sentiment> sentiments = journalEntries.stream().filter(x -> x.getDate().isAfter(LocalDateTime.now().minus(7, ChronoUnit.DAYS))).map(x -> x.getSentiment()).collect(Collectors.toList());
+            List<Sentiment> sentiments = journalEntries.stream()
+                    .map(JournalEntry::getSentiment)
+                    .collect(Collectors.toList());
             Map<Sentiment, Integer> sentimentCounts = new HashMap<>();
+            System.out.println("Sid"+ sentimentCounts);
             for (Sentiment sentiment : sentiments) {
                 if (sentiment != null)
                     sentimentCounts.put(sentiment, sentimentCounts.getOrDefault(sentiment, 0) + 1);
@@ -58,6 +63,7 @@ public class UserScheduler {
             }
             if (mostFrequentSentiment != null) {
                 SentimentData sentimentData = SentimentData.builder().email(user.getEmail()).sentiment("Sentiment for last 7 days " + mostFrequentSentiment).build();
+                System.out.println("Sid 2"+sentimentData);
                 try{
                     kafkaTemplate.send("weekly-sentiments", sentimentData.getEmail(), sentimentData);
                 }catch (Exception e){
