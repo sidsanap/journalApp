@@ -20,13 +20,13 @@ public class PollService {
     }
 
     public List<Poll> getPolls() {
-        return pollRepository.findAll();
+        return pollRepository.findAllByOrderByCreatedAtDesc();
     }
 
     public Poll createPoll(Poll poll) {
 
-        return poll;
-       // return pollRepository.save(poll);
+        // return poll;
+        return pollRepository.save(poll);
 
     }
 
