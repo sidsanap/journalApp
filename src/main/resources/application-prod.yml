@@ -11,3 +11,7 @@ server:
     context-path:
 
 
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}

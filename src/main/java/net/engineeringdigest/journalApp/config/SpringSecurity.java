@@ -36,7 +36,6 @@ public class SpringSecurity extends WebSecurityConfigurerAdapter {
                 .authorizeRequests()
                 .antMatchers("/api/auth/**", "/auth/google/**").permitAll() // Allow auth endpoints
                 .antMatchers("/public/**").permitAll() // Allow public endpoints (legacy support)
-                .antMatchers("/api/chat/**").authenticated()
                 .antMatchers("/journal/**", "/user/**", "/polls/**").authenticated() // Require auth for journal, user, and polls
                 .antMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll()
@@ -55,8 +54,6 @@ public class SpringSecurity extends WebSecurityConfigurerAdapter {
         CorsConfiguration config = new CorsConfiguration();
         config.addAllowedOrigin("https://online-study-frontend.vercel.app");
         config.addAllowedOrigin("http://localhost:3000");  // Allow requests from localhost:3000
-        config.addAllowedOrigin("https://vercel.app");
-        config.addAllowedOrigin("http://localhost:5173");
         config.addAllowedMethod("*");  // Allow all HTTP methods (GET, POST, PUT, DELETE)
         config.addAllowedHeader("*");  // Allow all headers
         config.setAllowCredentials(true);  // Allow credentials (cookies, etc.)
