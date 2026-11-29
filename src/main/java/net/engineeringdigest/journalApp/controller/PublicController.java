@@ -49,7 +49,12 @@ public class PublicController {
         try{
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(),user.getPassword()));
             UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUserName());
-            String jwt = jwtUtil.generateToken(userDetails.getUsername());
+
+            // Get user from repository to access userType
+            User dbUser = userService.findByUserName(user.getUserName());
+            String userType = dbUser != null ? dbUser.getUserType().getCode() : "CUSTOMER";
+
+            String jwt = jwtUtil.generateToken(userDetails.getUsername(), userType);
             return new ResponseEntity<>(jwt,HttpStatus.OK);
         }catch (Exception e){
             log.error("Exception occured while create authentication token",e);

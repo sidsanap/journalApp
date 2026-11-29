@@ -44,6 +44,12 @@ public class JwtUtil {
         return createToken(claims, username);
     }
 
+    public String generateToken(String username, String userType) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("userType", userType);
+        return createToken(claims, username);
+    }
+
     private String createToken(Map<String, Object> claims, String subject) {
         return Jwts.builder()
                 .claims(claims)
@@ -60,5 +66,8 @@ public class JwtUtil {
         return !isTokenExpired(token);
     }
 
-
+    public String extractUserType(String token) {
+        Claims claims = extractAllClaims(token);
+        return claims.get("userType", String.class);
+    }
 }

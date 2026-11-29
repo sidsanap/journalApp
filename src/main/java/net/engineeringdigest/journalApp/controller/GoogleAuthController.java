@@ -2,6 +2,7 @@ package net.engineeringdigest.journalApp.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import net.engineeringdigest.journalApp.entity.User;
+import net.engineeringdigest.journalApp.enums.UserType;
 import net.engineeringdigest.journalApp.repository.UserRepository;
 import net.engineeringdigest.journalApp.service.UserDetailsServiceImpl;
 import net.engineeringdigest.journalApp.utilis.JwtUtil;
@@ -77,9 +78,15 @@ public class GoogleAuthController {
                     user.setUserName(email);
                     user.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));
                     user.setRoles(Arrays.asList("USER"));
+                    user.setUserType(UserType.CUSTOMER); // Set default user type
                     userRepository.save(user);
                 }
-                String jwtToken = jwtUtil.generateToken(email);
+
+                // Get user from database to access userType for token generation
+                User dbUser = userRepository.findByUserName(email);
+                String userType = dbUser != null ? dbUser.getUserType().getCode() : "CUSTOMER";
+
+                String jwtToken = jwtUtil.generateToken(email, userType);
                 return ResponseEntity.ok(Collections.singletonMap("token", jwtToken));
             }
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
