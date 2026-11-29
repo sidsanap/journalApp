@@ -36,7 +36,7 @@ public class SpringSecurity extends WebSecurityConfigurerAdapter {
                 .authorizeRequests()
                 .antMatchers("/api/auth/**", "/auth/google/**").permitAll() // Allow auth endpoints
                 .antMatchers("/public/**").permitAll() // Allow public endpoints (legacy support)
-                .antMatchers("/journal/**", "/user/**", "/polls/**").authenticated() // Require auth for journal, user, and polls
+                .antMatchers("/journal/**", "/user/**").authenticated()
                 .antMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll()
                 .and()
